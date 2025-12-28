@@ -28,14 +28,14 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <ClerkProvider>
-        <ThemeProvider attribute='class' defaultTheme='dark' enableSystem>
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <AppBar />
-          {children}
+          <ThemeProvider attribute='class' defaultTheme='dark' enableSystem>
+            <AppBar />
+            {children}
+          </ThemeProvider>
         </body>
-        </ThemeProvider>
       </ClerkProvider>
     </html>
   );

@@ -1,5 +1,6 @@
-import {PrismaClient} from "@prisma/client"
+import { PrismaClient } from '@prisma/client';
 
-export const prismaClient  = new PrismaClient()
+import { PrismaPg } from '@prisma/adapter-pg';
 
-
+// const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+export const prismaClient = new PrismaClient();

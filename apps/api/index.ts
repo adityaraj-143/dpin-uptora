@@ -1,12 +1,15 @@
 import express from 'express';
 import { authMiddleware } from './middleware';
 import { prismaClient } from 'db/client';
+import cors from 'cors';
 
 const app = express();
 
 app.use(express.json());
+app.use(cors());
 
 app.post('/api/v1/website', authMiddleware, async (req, res) => {
+  console.log('Hello');
   const userId = req.userId!;
   const { url } = req.body;
 
@@ -40,13 +43,16 @@ app.get('/api/v1/website/status', async (req, res) => {
   res.json(data);
 });
 
-app.post('/api/v1/websites', async (req, res) => {
+app.get('/api/v1/websites', async (req, res) => {
   const userId = req.userId;
 
   const websites = await prismaClient.website.findMany({
     where: {
       userId,
       disabled: false,
+    },
+    include: {
+      ticks: true,
     },
   });
 
@@ -55,7 +61,7 @@ app.post('/api/v1/websites', async (req, res) => {
   });
 });
 
-app.delete('/api/v1/website/', async (req, res) => {
+app.delete('/api/v1/website', async (req, res) => {
   const websiteId = req.body.websiteId;
   const userId = req.userId!;
 
@@ -74,4 +80,16 @@ app.delete('/api/v1/website/', async (req, res) => {
   });
 });
 
-app.listen(3000);
+app.post('/api/v1/user', async (req, res) => {
+  await prismaClient.user.create({
+    data: {
+      id: '1',
+      email: 'abc',
+    },
+  });
+
+  res.json({ message: 'User created' });
+});
+app.listen(8080, () => {
+  console.log('API server is running on port 8080');
+});
