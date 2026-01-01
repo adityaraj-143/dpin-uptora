@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
+import { JWT_PUBLIC_KEY } from './config';
 
 export function authMiddleware(
   req: Request,
@@ -10,6 +11,14 @@ export function authMiddleware(
   if (!token) {
     return res.status(401).json({ message: 'Unauthorized' });
   }
+
+  const decoded = jwt.verify(token, JWT_PUBLIC_KEY);
+  console.log('Decoded token:', decoded);
+  if (!decoded) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+
+  req.userId = decoded.sub as string;
 
   next();
 }

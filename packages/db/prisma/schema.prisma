@@ -4,26 +4,25 @@
 // Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
-
-
 generator client {
-  provider        = "prisma-client-js" // or `prisma-client-js`
-  output          = "../generated/prisma"
-  engineType      = "client" // enable Prisma ORM without Rust
+  provider   = "prisma-client-js" // or `prisma-client-js`
+  output     = "../generated/prisma"
+  engineType = "client"
 }
 
+datasource db {
+  provider = "postgresql"
+}
 
 model User {
-  id       String    @id @default(uuid())
-  email    String
-  websites Website[]
+  id    String @id @default(uuid())
+  email String
 }
 
 model Website {
   id       String        @id @default(uuid())
   url      String
   userId   String
-  user     User          @relation(fields: [userId], references: [id])
   ticks    WebsiteTick[]
   disabled Boolean       @default(false)
 }
