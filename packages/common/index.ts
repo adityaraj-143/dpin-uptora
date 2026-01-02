@@ -7,6 +7,7 @@ export type SignupIncomingMessage = {
 
 export type ValidateIncomingMessage = {
   websiteId: string;
+  validatorId: string;
   latency: number;
   status: 'Good' | 'Bad';
   publicKey: string;
